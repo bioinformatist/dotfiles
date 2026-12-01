@@ -44,6 +44,9 @@ abstraction when changing shared modules, profiles, or flake outputs.
 
 ## Key Constraints
 
+For Mac mini environment, inference, service deployment, or power policy,
+read `hosts/mac-mini/AGENTS.md`.
+
 ### Personal Workstation Lock Screen
 
 For `homePC` and `linglong`, retain hyprlock. Do not replace it with Noctalia's

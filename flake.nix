@@ -14,6 +14,15 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager-darwin = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     noctalia-d2r = {
       url = "github:bioinformatist/noctalia-d2r";
       flake = false;
@@ -684,6 +693,14 @@
       templates.workstation = {
         path = ./templates/workstation;
         description = "NixOS workstation starter";
+      };
+
+      darwinConfigurations.macMini = inputs.nix-darwin.lib.darwinSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/mac-mini/configuration.nix
+          inputs.home-manager-darwin.darwinModules.home-manager
+        ];
       };
 
       nixosConfigurations = {
