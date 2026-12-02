@@ -81,11 +81,11 @@
         "stop-slop": "stop-slop"
       },
       "locked": {
-        "lastModified": 1795596395,
-        "narHash": "sha256-bTqhB/HvIBwAHGwbJWrE1CFn/lbdX/Gsz89vGjL+9bs=",
+        "lastModified": 1796198369,
+        "narHash": "sha256-jOZK3ySzPshqR3zkU3j3re3lGKBNbFANVPwoi541gRc=",
         "owner": "bioinformatist",
         "repo": "codex-base",
-        "rev": "255ee2d079a722db549e7a8f55e8365d1ac244d3",
+        "rev": "a3284aebb556e6197fd631418247958bd7dc6bc2",
         "type": "github"
       },
       "original": {
