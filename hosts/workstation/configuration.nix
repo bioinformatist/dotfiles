@@ -262,6 +262,10 @@
         ".config/gh" # GitHub CLI auth state; initialize with gh auth login after install
         ".config/google-chrome" # Chrome profile (bookmarks, passwords, extensions)
         ".config/Codex" # Codex Desktop settings, window state, and logs
+        {
+          directory = ".config/Signal";
+          mode = "0700";
+        }
         ".codex" # Codex config, auth, history, and MCP server state
         ".local/share/io.github.clash-verge-rev.clash-verge-rev"
         ".local/share/fcitx5" # Fcitx5/Rime user dictionary and learned words
