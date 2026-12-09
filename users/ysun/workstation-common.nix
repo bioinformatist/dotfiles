@@ -27,6 +27,23 @@
   };
   dotfiles.hyprland.rightAltCompose = true;
 
+  wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
+    hl.bind("SUPER + S", function()
+        local workspace = hl.get_active_workspace()
+        if not workspace then return end
+
+        local signal = hl.get_window("initialclass:^signal$")
+        if not signal then
+            hl.dispatch(hl.dsp.exec_cmd("${lib.getExe pkgs.signal-desktop}"))
+        elseif signal.workspace.id == workspace.id then
+            hl.dispatch(hl.dsp.window.move({ window = signal, workspace = "special:signal", follow = false }))
+        else
+            hl.dispatch(hl.dsp.window.move({ window = signal, workspace = workspace, follow = false }))
+            hl.dispatch(hl.dsp.focus({ window = signal }))
+        end
+    end)
+  '';
+
   systemd.user.services.clash-verge-gui = {
     Unit = {
       Description = "Clash Verge graphical client";

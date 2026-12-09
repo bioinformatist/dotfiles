@@ -250,6 +250,7 @@ The **SUPER** key (Windows key) is the primary modifier for most shortcuts.
 | `CTRL + Space` | Toggle Fcitx5 (the only binding that bypasses application shortcut inhibition) |
 | `SUPER + Return` | Launch **Terminal** (Ghostty) |
 | `SUPER + W` | Launch or restore **WeChat**, then hide/show its mapped windows as one preserved group |
+| `SUPER + S` | Launch Signal, bring its main window to the current workspace, or hide it without quitting |
 | `SUPER + L` | **Lock Screen** (hyprlock) |
 | `SUPER + R` | Enter **Resize Mode** (arrow keys to resize, `Escape` to exit) |
 | `ALT + A` | **Screenshot** region → annotate (satty) → clipboard |
