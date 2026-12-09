@@ -133,6 +133,10 @@
         ".config/gh"
         ".config/google-chrome"
         ".config/Codex" # Codex Desktop settings, window state, and logs
+        {
+          directory = ".config/Signal";
+          mode = "0700";
+        }
         ".codex"
         ".local/share/io.github.clash-verge-rev.clash-verge-rev"
         ".local/share/fcitx5"

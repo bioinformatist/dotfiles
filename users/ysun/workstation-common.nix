@@ -56,6 +56,7 @@
     # Keep the office suite user-scoped on our two workstations. Match the
     # NixOS module's font integration without installing it system-wide.
     (pkgs.onlyoffice-desktopeditors.override { extraFontPackages = osConfig.fonts.packages; })
+    pkgs.signal-desktop
   ];
 
   xdg.mimeApps = {
