@@ -28,6 +28,8 @@
   dotfiles.hyprland.rightAltCompose = true;
 
   wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
+    hl.window_rule({ name = "signal_float", match = { initial_class = "^signal$" }, float = true })
+
     hl.bind("SUPER + S", function()
         local workspace = hl.get_active_workspace()
         if not workspace then return end
