@@ -263,6 +263,10 @@
         ".config/google-chrome" # Chrome profile (bookmarks, passwords, extensions)
         ".config/Codex" # Codex Desktop settings, window state, and logs
         {
+          directory = ".config/rustdesk"; # Controller login and per-peer settings
+          mode = "0700";
+        }
+        {
           directory = ".config/Signal";
           mode = "0700";
         }
