@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nur = {
+      url = "github:nix-community/NUR";
+      flake = false;
+    };
     llm-agents.url = "github:numtide/llm-agents.nix";
     ghostty.url = "github:ghostty-org/ghostty/v1.4.0";
     hyprland.url = "github:hyprwm/Hyprland/v0.57.2";

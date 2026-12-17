@@ -881,6 +881,22 @@
         "type": "github"
       }
     },
+    "nur": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797497618,
+        "narHash": "sha256-xkittoCEUkzD7zdJV3VEPbXoTrvYVc7OlzwBaYoY1s4=",
+        "owner": "nix-community",
+        "repo": "NUR",
+        "rev": "708ca08300fc3dc47115efe9f10c680e0573beef",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "NUR",
+        "type": "github"
+      }
+    },
     "playwright-cli": {
       "flake": false,
       "locked": {
@@ -949,6 +965,7 @@
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs_6",
         "noctalia-d2r": "noctalia-d2r",
+        "nur": "nur",
         "sops-nix": "sops-nix"
       }
     },
