@@ -76,6 +76,8 @@
     # NixOS module's font integration without installing it system-wide.
     (pkgs.onlyoffice-desktopeditors.override { extraFontPackages = osConfig.fonts.packages; })
     pkgs.signal-desktop
+    # Manual outgoing controller. Do not register the vendor daemon as a service.
+    (pkgs.callPackage ../../pkgs/sunlogin.nix { })
   ];
 
   xdg.mimeApps = {
