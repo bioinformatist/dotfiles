@@ -6,12 +6,6 @@
   lib,
   ...
 }:
-let
-  nur = import inputs.nur {
-    inherit pkgs;
-    nurpkgs = pkgs;
-  };
-in
 {
   imports = [
     (import ../../home/workstation.nix { inherit inputs; })
@@ -82,8 +76,6 @@ in
     # NixOS module's font integration without installing it system-wide.
     (pkgs.onlyoffice-desktopeditors.override { extraFontPackages = osConfig.fonts.packages; })
     pkgs.signal-desktop
-    # Manual outgoing controller. Do not register the vendor daemon as a service.
-    nur.repos.so1ve.sunloginclient
   ];
 
   xdg.mimeApps = {
