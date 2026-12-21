@@ -211,7 +211,10 @@ in
         };
 
         audio.enable_overdrive = false;
-        notification.enable_daemon = true;
+        notification = {
+          enable_daemon = true;
+          layer = "top";
+        };
         wallpaper = {
           enabled = lib.mkDefault true;
           automation.enabled = lib.mkDefault false;
@@ -265,7 +268,6 @@ in
       mSurfaceVariant = "#161616";
       mOnSurfaceVariant = "#C7C7C7";
       mOutline = "#FFA31A";
-      mShadow = "#FFA31A";
       mHover = "#242424";
       mOnHover = "#FFFFFF";
       terminal = {
