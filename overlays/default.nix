@@ -6,7 +6,7 @@
   modifications =
     final: prev:
     let
-      chromeSecurityVersion = "159.0.8154.58";
+      chromeSecurityVersion = "159.0.8154.112";
     in
     prev.lib.optionalAttrs (prev.stdenv.hostPlatform.system == "x86_64-linux") {
       # Remove when the locked nixpkgs supplies this security version or newer.
@@ -16,7 +16,7 @@
             version = chromeSecurityVersion;
             src = final.fetchurl {
               url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${chromeSecurityVersion}-1_amd64.deb";
-              hash = "sha256-WrnZPzqEorHZtfQO8FYaX2eiQsBzmIBUZU+Xui+pjpo=";
+              hash = "sha256-QRRc0de0Wh5hOMtd1Xrzzq3VAGk8ARY4yb78i+jO3oQ=";
             };
           })
         else

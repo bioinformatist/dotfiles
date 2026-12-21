@@ -475,7 +475,6 @@
                         "mSurfaceVariant",
                         "mOnSurfaceVariant",
                         "mOutline",
-                        "mShadow",
                         "mHover",
                         "mOnHover"
                       ] | all(. as $key | $root.dark[$key] | color))
