@@ -195,8 +195,10 @@
           codex = communityCodex;
           chatgpt = communityChatgpt.overrideAttrs (old: {
             postFixup = (old.postFixup or "") + ''
+              # Native Wayland avoids the default XWayland Chinese IME failure.
               wrapProgram "$out/bin/chatgpt" \
-                --set CODEX_CLI_PATH ${lib.getExe communityCodex}
+                --set CODEX_CLI_PATH ${lib.getExe communityCodex} \
+                --add-flags "--ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3"
             '';
           });
         }
