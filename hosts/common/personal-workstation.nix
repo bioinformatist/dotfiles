@@ -2,6 +2,8 @@
 {
   dotfiles.workstation.clash.enable = lib.mkDefault true;
   networking.enableIPv6 = false;
+  # NetworkManager can restore IPv6 on reconnect unless the kernel disables it.
+  boot.kernelParams = [ "ipv6.disable=1" ];
 
   # Trust the personal server declaratively so ephemeral workstations can use
   # their sctmes-ops key before a mutable known_hosts entry has been created.
