@@ -1,6 +1,7 @@
 { lib, ... }:
 {
   dotfiles.workstation.clash.enable = lib.mkDefault true;
+  networking.enableIPv6 = false;
 
   # Trust the personal server declaratively so ephemeral workstations can use
   # their sctmes-ops key before a mutable known_hosts entry has been created.
