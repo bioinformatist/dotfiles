@@ -272,6 +272,11 @@
         }
         ".codex" # Codex config, auth, history, and MCP server state
         ".local/share/io.github.clash-verge-rev.clash-verge-rev"
+        ".config/ibus" # Rime data
+        ".local/share/ibus-typing-booster"
+        ".config/rclone"
+        ".local/share/rime-sync"
+        ".config/dconf"
         ".local/share/fcitx5" # Fcitx5/Rime user dictionary and learned words
         ".xwechat" # WeChat login/session state
         "xwechat_files" # WeChat chat history and data

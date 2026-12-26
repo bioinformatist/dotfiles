@@ -81,8 +81,6 @@ hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "a
 -- Workspaces remain free-flowing; unscoped persistent rules move them on reload.
 hl.device({ name = "epic-mouse-v1", sensitivity = -0.5 })
 
--- Only the input-method toggle bypasses application shortcut inhibition.
-hl.bind("CTRL + space", hl.dsp.exec_cmd("fcitx5-remote -t"), { dont_inhibit = true })
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("ghostty"))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("anyrun"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd([[sh -c 'if command -v wechat-control >/dev/null 2>&1; then exec wechat-control close-active; else exec hyprctl dispatch "hl.dsp.window.close()"; fi']]))
@@ -111,7 +109,7 @@ for i = 1, 10 do
     hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
--- Keep WeChat groups on regular workspaces while visible so Fcitx popups work.
+-- Keep WeChat groups on regular workspaces while visible so input-method popups work.
 hl.bind("SUPER + W", hl.dsp.exec_cmd("wechat-control toggle"))
 hl.bind("SUPER + T", hl.dsp.workspace.toggle_special("telegram"))
 hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

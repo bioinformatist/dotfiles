@@ -1,5 +1,6 @@
 { lib, ... }:
 {
+  dotfiles.workstation.ibus.enable = true;
   dotfiles.workstation.clash.enable = lib.mkDefault true;
   networking.enableIPv6 = false;
   # NetworkManager can restore IPv6 on reconnect unless the kernel disables it.

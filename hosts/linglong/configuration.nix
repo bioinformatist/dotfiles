@@ -139,6 +139,11 @@
         }
         ".codex"
         ".local/share/io.github.clash-verge-rev.clash-verge-rev"
+        ".config/ibus" # Rime data
+        ".local/share/ibus-typing-booster"
+        ".config/rclone"
+        ".local/share/rime-sync"
+        ".config/dconf"
         ".local/share/fcitx5"
         ".local/share/TelegramDesktop"
         ".local/share/Steam"

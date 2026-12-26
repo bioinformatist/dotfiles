@@ -21,6 +21,4 @@ terms and durable architectural vocabulary.
   distinct when discussing rebuild or network behavior.
 - **Vendored skill**: A repo-local Codex skill copied into `.agents/skills` from
   a pinned external flake input so it is reviewable and checked with the repo.
-- **Generated Rime data**: Input-method sync data under `rime-sync/nixos-ysun/`
-  that changes outside normal source editing and should be treated as generated
-  user data.
+- **Generated Rime data**: Private learning data and native sync snapshots stored outside Git.

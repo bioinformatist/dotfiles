@@ -31,15 +31,15 @@ let
         }
       );
   };
-  wechat-uos-fcitx = pkgs.symlinkJoin {
-    name = "wechat-uos-fcitx";
+  wechat-uos-input-method = pkgs.symlinkJoin {
+    name = "wechat-uos-input-method";
     paths = [ wechat-uos-with-referer ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       install -m 0755 ${./wechat-control} $out/bin/wechat-control
 
       wrapProgram $out/bin/wechat-uos \
-        --set QT_IM_MODULE fcitx
+        --set QT_IM_MODULE ${if config.dotfiles.workstation.ibus.enable then "ibus" else "fcitx"}
 
       desktopFile=$out/share/applications/com.tencent.wechat.desktop
       rm "$desktopFile"
@@ -70,6 +70,8 @@ in
     clash.enable = lib.mkEnableOption "Clash Verge for workstation network proxying" // {
       default = false;
     };
+
+    ibus.enable = lib.mkEnableOption "IBus with Rime and Brazilian Portuguese typing assistance";
 
     wechat.enable = lib.mkEnableOption "WeChat desktop client" // {
       default = true;
@@ -159,8 +161,20 @@ in
       # disable it via: settings.addons.waylandim.globalSection.KeepVirtualKeyboardObjectV2 = "False";
       i18n.inputMethod = {
         enable = true;
-        type = "fcitx5";
-        fcitx5 = {
+        type = if config.dotfiles.workstation.ibus.enable then "ibus" else "fcitx5";
+        ibus = lib.mkIf config.dotfiles.workstation.ibus.enable {
+          waylandFrontend = true;
+          engines = [
+            (pkgs.ibus-engines.rime.override {
+              rimeDataPkgs = [
+                pkgs.rime-data
+                pkgs.rime-ice
+              ];
+            })
+            (pkgs.ibus-engines.typing-booster.override { langs = [ "pt-br" ]; })
+          ];
+        };
+        fcitx5 = lib.mkIf (!config.dotfiles.workstation.ibus.enable) {
           waylandFrontend = true;
           addons = with pkgs; [
             fcitx5-gtk
@@ -231,7 +245,7 @@ in
           jq # JSON processor (used by screenshot keybind to get active monitor)
         ])
         ++ lib.optionals config.dotfiles.workstation.wechat.enable [
-          wechat-uos-fcitx
+          wechat-uos-input-method
         ]
         ++ [
           nwg-displays # GUI monitor layout tool

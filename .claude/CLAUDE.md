@@ -2,9 +2,9 @@
 
 ## Critical Non-Obvious Behaviors
 
-### Rime Input Method Data (`rime-sync/nixos-ysun/`)
+### Personal Input Method Data
 
-Auto-generated files may change while the user is typing. Treat them as local user data and follow the Rime boundary in root `AGENTS.md`.
+Never commit private Rime learning data. Follow the input-method data boundary in root `AGENTS.md`.
 
 ## Key Constraints
 

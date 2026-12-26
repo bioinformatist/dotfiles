@@ -71,6 +71,7 @@
   dotfiles.codex.proxyRecovery.enable = lib.mkDefault true;
 
   home.packages = [
+    pkgs.rclone
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt
     # Keep the office suite user-scoped on our two workstations. Match the
     # NixOS module's font integration without installing it system-wide.
@@ -91,34 +92,19 @@
     };
   };
 
-  xdg.dataFile = {
-    "fcitx5/rime/default.custom.yaml".text = ''
+  # Rime and Typing Booster keep mutable learning data outside the repository.
+  xdg.configFile = {
+    "ibus/rime/default.custom.yaml".text = ''
       patch:
+        __include: rime_ice_suggestion:/
         schema_list:
-          - schema: luna_pinyin    # Mandarin Pinyin (Simplified)
-          - schema: jyut6ping3     # Cantonese Jyutping (Traditional)
-        menu:
-          page_size: 9
-        ascii_composer:
-          switch_key:
-            Shift_L: commit_code
-            Shift_R: noop
+          - schema: rime_ice
+          - schema: jyut6ping3
+        menu/page_size: 9
+        ascii_composer/switch_key/Shift_L: commit_code
+        ascii_composer/switch_key/Shift_R: noop
     '';
-
-    "fcitx5/rime/luna_pinyin.custom.yaml".text = ''
-      patch:
-        switches:
-          - name: ascii_mode
-            reset: 0
-          - name: full_shape
-            reset: 0
-          - name: simplification
-            reset: 1
-          - name: ascii_punct
-            reset: 0
-    '';
-
-    "fcitx5/rime/jyut6ping3.custom.yaml".text = ''
+    "ibus/rime/jyut6ping3.custom.yaml".text = ''
       patch:
         switches:
           - name: ascii_mode
@@ -129,14 +115,45 @@
             reset: 0
           - name: ascii_punct
             reset: 0
+    '';
+    "autostart/ibus-daemon.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=IBus
+      Hidden=true
     '';
   };
 
+  dconf.settings = {
+    "desktop/ibus/general" = {
+      preload-engines = [
+        "xkb:us::eng"
+        "rime"
+        "typing-booster"
+      ];
+      engines-order = [
+        "xkb:us::eng"
+        "rime"
+        "typing-booster"
+      ];
+      use-system-keyboard-layout = true;
+    };
+    "org/freedesktop/ibus/engine/typing-booster" = {
+      dictionary = "pt_BR";
+      inputmethod = "NoIME";
+      wordpredictions = true;
+      emojipredictions = false;
+      autoselectcandidate = 1;
+      inlinecompletion = 0;
+    };
+  };
+
   home.activation.rimeInstallation = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    RIME_DIR="$HOME/.local/share/fcitx5/rime"
+    RIME_DIR="$HOME/.config/ibus/rime"
+    mkdir -p "$RIME_DIR" "$HOME/.local/share/rime-sync"
+    chmod 700 "$HOME/.local/share/rime-sync"
     if [ ! -f "$RIME_DIR/installation.yaml" ]; then
-      mkdir -p "$RIME_DIR"
-      printf '%s\n' 'installation_id: "nixos-ysun"' 'sync_dir: "/home/ysun/github.com/bioinformatist/dotfiles/rime-sync"' > "$RIME_DIR/installation.yaml"
+      printf '%s\n' 'installation_id: "${osConfig.networking.hostName}"' "sync_dir: \"$HOME/.local/share/rime-sync\"" > "$RIME_DIR/installation.yaml"
     fi
   '';
 

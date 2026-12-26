@@ -59,7 +59,9 @@ This repository currently manages the `homePC` workstation and `linglong` keyboa
 | `~/.config/google-chrome` | Chrome profile (bookmarks, passwords, extensions) |
 | `~/.codex` | Codex config, auth, history, and MCP server state |
 | `~/.local/share/io.github.clash-verge-rev.clash-verge-rev` | Clash Verge proxy profiles and settings |
-| `~/.local/share/fcitx5` | Rime user dictionary and learned words |
+| `~/.config/ibus/rime` | Rime user dictionary and learned words |
+| `~/.local/share/rime-sync` | Native Rime sync snapshots |
+| `~/.local/share/ibus-typing-booster` | Portuguese learning data |
 | `~/.local/share/TelegramDesktop` | Telegram login session and chat cache |
 | `~/.local/share/Steam` | Steam games, Proton prefixes, save data (`homePC` only) |
 | `~/.cargo/registry` | Cargo crate cache (speeds up Rust builds) (`homePC` only) |
@@ -204,16 +206,19 @@ Yazi's archive helper is `_7zz` (`7zz`).
 
 ### Input Method
 
-| Component | Description |
-| :--- | :--- |
-| **Fcitx5** (system) | Input method framework, Wayland frontend enabled |
-| **Fcitx5 addons** (NixOS `i18n.inputMethod`) | `fcitx5-rime`, `fcitx5-gtk`, `fcitx5-configtool` |
+Personal workstations use the IBus Wayland frontend. `Ctrl + Space` cycles
+through the US keyboard, Rime, and Typing Booster. Rime defaults to Rime Ice
+and retains Cantonese Jyutping; `F4` opens its schema menu. Typing Booster uses
+the Brazilian Portuguese dictionary (`pt_BR`) with word suggestions and
+conservative automatic candidate selection.
 
-Compose combines a short key sequence into one character without changing the
-US keyboard layout. On personal workstations, press Right Alt and release it,
-then type the sequence: `'` then `a` for `á`, `~` then `a` for `ã`, `,` then
-`c` for `ç`, or `^` then `e` for `ê`. Plain punctuation and `Ctrl + Space`
-Fcitx/Rime toggling are unchanged.
+The US layout and Right Alt Compose are unchanged: press and release Right Alt,
+then type `'` and `a` for `á`, `~` and `a` for `ã`, `,` and `c` for `ç`, or
+`^` and `e` for `ê`.
+
+Rime learning data lives in `~/.config/ibus/rime` and native sync snapshots in
+`~/.local/share/rime-sync`, outside Git. Portuguese learning data lives in
+`~/.local/share/ibus-typing-booster`. Both are persistent.
 
 ### Fonts
 
@@ -247,7 +252,7 @@ The **SUPER** key (Windows key) is the primary modifier for most shortcuts.
 | `SUPER + V` | Toggle **Floating** |
 | `SUPER + F` | Toggle **Maximized** (keeps input-method candidates visible) |
 | `SUPER + SHIFT + F` | Toggle **Fullscreen** |
-| `CTRL + Space` | Toggle Fcitx5 (the only binding that bypasses application shortcut inhibition) |
+| `CTRL + Space` | Cycle US keyboard, Rime and Typing Booster (bypasses application shortcut inhibition) |
 | `SUPER + Return` | Launch **Terminal** (Ghostty) |
 | `SUPER + W` | Launch or restore **WeChat**, then hide/show its mapped windows as one preserved group |
 | `SUPER + S` | Launch Signal, bring its main window to the current workspace, or hide it without quitting |
@@ -513,22 +518,10 @@ This system uses an **ephemeral root** approach. Only specific directories are p
 ### Software Rendering (VM Only)
 In VM environments where GPU acceleration is unstable, software rendering is forced globally via `LIBGL_ALWAYS_SOFTWARE=1`. The maintained physical hosts (`homePC` and `linglong`) do not include this setting.
 
-### Fcitx5 Wayland Input Not Switching (Ctrl+Space Broken)
+### IBus Not Switching
 
-The Fcitx5 Wayland frontend can become stale even while `fcitx5-remote` remains
-reachable and the toggle command returns success. Native Wayland applications
-may remain on the US keyboard while XWayland applications still switch input
-methods. This is separate from compositor shortcut inhibition.
-
-Recover manually by restarting the existing Fcitx5 autostart service:
-
-```nu
-systemctl --user restart app-org.fcitx.Fcitx5@autostart.service
-```
-
-> UWSM starts Fcitx5 through this XDG autostart service after the graphical
-> session is ready. Restart it only when the Wayland frontend is stale; no
-> compositor reload is required.
+Check the current engine with `ibus engine`. If it cannot switch, log out and
+back in to restart IBus using Hyprland's Wayland frontend.
 
 ### GitHub CLI Authentication
 

@@ -1,11 +1,14 @@
 {
   config,
+  osConfig ? null,
   lib,
   pkgs,
   ...
 }:
 let
   cfg = config.dotfiles.hyprland;
+  useIbus = osConfig != null && (osConfig.i18n.inputMethod.type or null) == "ibus";
+  toggle = if useIbus then "${osConfig.i18n.inputMethod.package}/bin/ibus" else "fcitx5-remote";
 in
 {
   options.dotfiles.hyprland = {
@@ -29,6 +32,19 @@ in
       configType = "lua";
       extraConfig =
         builtins.readFile ./hyprland.lua
+        + (
+          if useIbus then
+            ''
+              hl.on("hyprland.start", function()
+                  hl.exec_cmd("${toggle} start --type wayland")
+              end)
+              hl.bind("CTRL + space", hl.dsp.exec_cmd([[sh -c 'case "$(${toggle} engine)" in xkb:us::eng) ${toggle} engine rime ;; rime) ${toggle} engine typing-booster ;; *) ${toggle} engine xkb:us::eng ;; esac']]), { dont_inhibit = true })
+            ''
+          else
+            ''
+              hl.bind("CTRL + space", hl.dsp.exec_cmd("fcitx5-remote -t"), { dont_inhibit = true })
+            ''
+        )
         + ''
 
           hl.on("hyprland.start", function()
