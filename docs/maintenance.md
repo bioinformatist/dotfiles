@@ -121,8 +121,8 @@ It builds the selected host once, with visible logs and lock-file updates
 disabled. A successful build must return exactly one nonempty target path.
 Only then does it call `sudo nixos-rebuild --no-reexec … --store-path` with
 that path. Build failure prevents activation; activation failure is reported
-to the caller. The command leaves checkout files unchanged, so host-local
-Rime data does not need a maintenance-only commit.
+to the caller. The command leaves checkout files unchanged. Private input-method learning
+data is stored outside the checkout.
 
 `--boot` installs the generation for the next boot and prints a reboot reminder.
 Without that flag, a changed booted kernel or changed NVIDIA userspace selects

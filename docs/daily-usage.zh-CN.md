@@ -59,7 +59,9 @@
 | `~/.config/google-chrome` | Chrome 配置（书签、密码、扩展） |
 | `~/.codex` | Codex 配置、认证、历史和 MCP server 状态 |
 | `~/.local/share/io.github.clash-verge-rev.clash-verge-rev` | Clash Verge 代理配置和设置 |
-| `~/.local/share/fcitx5` | Rime 用户词典和学习数据 |
+| `~/.config/ibus/rime` | Rime 用户词典和学习数据 |
+| `~/.local/share/rime-sync` | Rime 原生同步快照 |
+| `~/.local/share/ibus-typing-booster` | 葡语学习数据 |
 | `~/.local/share/TelegramDesktop` | Telegram 登录会话和聊天缓存 |
 | `~/.local/share/Steam` | Steam 游戏、Proton 前缀、存档（仅 `homePC`） |
 | `~/.cargo/registry` | Cargo 包缓存（加速 Rust 构建，仅 `homePC`） |
@@ -186,15 +188,11 @@ Yazi 的归档辅助包为 `_7zz`（`7zz`）。
 
 ### 输入法
 
-| 组件 | 说明 |
-| :--- | :--- |
-| **Fcitx5**（系统级） | 输入法框架，已启用 Wayland 前端 |
-| **Fcitx5 插件**（NixOS `i18n.inputMethod`） | `fcitx5-rime`、`fcitx5-gtk`、`fcitx5-configtool` |
+个人工作站使用 IBus Wayland 前端。`Ctrl + Space` 循环切换美式键盘、Rime 和 Typing Booster。Rime 默认雾凇拼音，保留粤拼；`F4` 打开方案菜单。Typing Booster 使用巴西葡语词典（`pt_BR`），提供补词和保守的自动候选选择。
 
-Compose（组合键）通过一段短按键序列输入单个字符，不改变当前美式键盘布局。在个人
-工作站上，按下并松开右 Alt，再依次输入：`'`、`a` 得到 `á`；`~`、`a` 得到 `ã`；
-`,`、`c` 得到 `ç`；`^`、`e` 得到 `ê`。普通标点和 `Ctrl + Space` 切换 Fcitx/Rime
-的行为保持不变。
+美式布局和右 Alt Compose 不变：按下并松开右 Alt，再依次输入 `'`、`a` 得到 `á`；`~`、`a` 得到 `ã`；`,`、`c` 得到 `ç`；`^`、`e` 得到 `ê`。
+
+Rime 学习数据保存在 `~/.config/ibus/rime`，原生同步快照保存在 `~/.local/share/rime-sync`，不再提交 Git。葡语学习数据存放在 `~/.local/share/ibus-typing-booster`。两者均持久化。
 
 ### 字体
 
@@ -228,7 +226,7 @@ Compose（组合键）通过一段短按键序列输入单个字符，不改变�
 | `SUPER + V` | 切换**浮动** |
 | `SUPER + F` | 切换**最大化**（保留输入法候选框可见） |
 | `SUPER + SHIFT + F` | 切换**全屏** |
-| `CTRL + Space` | 切换 Fcitx5（仅此绑定绕过应用快捷键抑制） |
+| `CTRL + Space` | 循环切换美式键盘、Rime 和 Typing Booster（绕过应用快捷键抑制） |
 | `SUPER + Return` | 启动**终端**（Ghostty） |
 | `SUPER + W` | 启动或恢复**微信**，并把已映射窗口作为一个保留状态的窗口组隐藏/显示 |
 | `SUPER + S` | 启动 Signal，将主窗口召到当前工作区，或隐藏主窗口而不退出 |
@@ -497,20 +495,9 @@ d2r-bat ProjectDiablo2/setup.bat
 ### 软件渲染（仅 VM）
 在 GPU 加速不稳定的虚拟机环境中，通过全局设置 `LIBGL_ALWAYS_SOFTWARE=1` 强制使用软件渲染。当前维护的物理主机（`homePC` 和 `linglong`）不包含此设置。
 
-### Fcitx5 Wayland 输入无法切换（Ctrl+Space 失效）
+### IBus 输入法无法切换
 
-即使 `fcitx5-remote` 仍可连接且切换命令成功返回，Fcitx5 Wayland 前端也可能已经
-失效。此时原生 Wayland 应用可能仍停留在美式键盘，而 XWayland 应用仍能切换输入法。
-这与合成器的快捷键抑制是两个独立问题。
-
-手动重启现有的 Fcitx5 自启动服务即可恢复：
-
-```nu
-systemctl --user restart app-org.fcitx.Fcitx5@autostart.service
-```
-
-> UWSM 会在图形会话就绪后通过此 XDG 自启动服务启动 Fcitx5。仅在 Wayland 前端
-> 失效时重启该服务；无需重新加载合成器。
+如果图形会话的 IBus 无法切换，先检查 `ibus engine`。退出并重新登录图形会话，以便使用 Hyprland 的 Wayland 输入法前端重新启动 IBus。
 
 ### GitHub CLI 认证
 

@@ -6,7 +6,7 @@
 
 `linglong` 是 `homePC` 的便携日常桌面变体：
 
-- 继承 `profiles.workstation`、Hyprland、PipeWire、Fcitx5/Rime、中文字体和日常 GUI 工具。
+- 继承 `profiles.workstation`、Hyprland、PipeWire、IBus/Rime 和 Typing Booster、中文字体和日常 GUI 工具。
 - 继承中国网络/代理设置、Clash Verge、GitHub SSH、公司 SSH、Codex GitHub/Context7 token。
 - 使用 `nixosModules.amdMobile` 提供 AMD 图形、固件、电池、电源 profile、fwupd 和硬件诊断工具。
 - 启用 `bolt` 管理 USB4/Thunderbolt 扩展坞授权，并持久化 `/var/lib/boltd`；不预设 AR 眼镜或具体外接显示器布局。

@@ -3,3 +3,6 @@
 .claude/settings.local.json
 /plans/
 *.local.nix
+
+# Private input-method snapshots must never be tracked.
+/rime-sync/
