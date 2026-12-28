@@ -76,11 +76,11 @@
         "stop-slop": "stop-slop"
       },
       "locked": {
-        "lastModified": 1797328847,
-        "narHash": "sha256-JKXfCngyWpQTvcwq+c2jnk/ZS+dTCG2xTWvJH6hYiqs=",
+        "lastModified": 1798271626,
+        "narHash": "sha256-dbVuWT85GlboBnUk6Kudue/NUFfFRpBJFNhEbksGKu8=",
         "owner": "bioinformatist",
         "repo": "codex-base",
-        "rev": "75d68234d5a1ccff751ed4eb42eb861bbfb90320",
+        "rev": "dc11e0dcff55875dd5670f2c0960e5c1ef3811fa",
         "type": "github"
       },
       "original": {
@@ -708,11 +708,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1797811763,
-        "narHash": "sha256-5RvEbzgsGxak6qegalQ9cw4s8y3rFUfz18P1G70m1Gk=",
+        "lastModified": 1798005831,
+        "narHash": "sha256-gaPLc/7SJkIJR/NrV0jOzdv34BibU25ZNK+mPVDHaYA=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "5a567e45e3b8f99f4d25e4f53649c20dfbcbaa07",
+        "rev": "a7cc4e451d4494c02eb2e1e544a9f6458723e25f",
         "type": "github"
       },
       "original": {
