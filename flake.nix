@@ -22,6 +22,11 @@
       url = "github:bioinformatist/noctalia-d2r";
       flake = false;
     };
+    # Pin the overlay and assertions-path fixes pending upstream integration.
+    steam-config-nix = {
+      url = "github:bioinformatist/steam-config-nix/86403bb73abd3b6de70086ed36fb42fa3bd2dd72";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     impermanence.url = "github:nix-community/impermanence";
     sops-nix = {
       url = "github:Mic92/sops-nix";

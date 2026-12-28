@@ -17,6 +17,11 @@ in
   };
 
   config = {
+    # XWayland clients launched from the graphical session need IBus XIM.
+    xdg.configFile."uwsm/env.d/ibus".text = lib.mkIf useIbus ''
+      export XMODIFIERS=@im=ibus
+    '';
+
     # nwg-displays needs a writable layout; never replace an existing one.
     home.activation.ensureMonitorsLua = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       hypr_dir="''${XDG_CONFIG_HOME:-$HOME/.config}/hypr"

@@ -63,7 +63,8 @@
 | `~/.local/share/rime-sync` | Rime 原生同步快照 |
 | `~/.local/share/ibus-typing-booster` | 葡语学习数据 |
 | `~/.local/share/TelegramDesktop` | Telegram 登录会话和聊天缓存 |
-| `~/.local/share/Steam` | Steam 游戏、Proton 前缀、存档（仅 `homePC`） |
+| `~/.local/share/Steam` | Steam 游戏、Proton 前缀、存档 |
+| `~/.local/share/steam-config-nix` | 声明式 Steam 快捷方式状态（homePC） |
 | `~/.cargo/registry` | Cargo 包缓存（加速 Rust 构建，仅 `homePC`） |
 | `~/.xwechat` | 微信登录和设备会话状态 |
 | `~/xwechat_files` | 微信聊天记录和文件 |
@@ -397,42 +398,16 @@ Clash Verge 的配置文件数据持久化在 `~/.local/share/io.github.clash-ve
 
 ### Battle.net 安装（Steam + Proton）
 
-Battle.net 作为**非 Steam 游戏**添加到 Steam，通过 Proton 兼容层运行。
-只有 Battle.net 通过 Wine 导出 SNI 托盘项时才预期显示图标；本配置不添加 XEmbed 桥。
+homePC 通过 Home Manager 和 steam-config-nix 声明式管理原有 **BattleNet** 非 Steam 游戏入口，保留 App ID `3155648754`、原 Proton 前缀、GE-Proton、GameMode 和 Overlay 禁用设置。
 
-1. 下载 `Battle.net-Setup.exe`（官网检测到 Linux UA 会屏蔽下载按钮，用 `curl` 绕过）：
-   ```nushell
-   # 国服（中国大陆）
-   curl -L -o Battle.net-Setup-CN.exe "https://downloader.battlenet.com.cn/download/getInstallerForGame?os=win&gameProgram=BATTLENET_APP&version=Live"
-   # 国际服（备用）
-   curl -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -L -o Battle.net-Setup.exe "https://www.battle.net/download/getInstallerForGame?os=win&locale=enUS&version=LIVE&gameProgram=BATTLENET_APP"
-   ```
-2. Steam → **游戏库** → 左下角**添加游戏** → **添加非 Steam 游戏**，选择下载的安装程序
-3. 右键该条目 → **属性** → **兼容性** → 勾选"强制使用特定 Steam Play 兼容工具" → 选择 **Proton-GE**
-4. 启动，完成 Battle.net 安装流程
-5. 安装完成后，**编辑同一个非 Steam 游戏条目**，不要继续启动 `Battle.net-Setup*.exe`，也不要新建一个新的非 Steam 游戏条目
-6. 在 Nushell 中获取已安装的 Battle.net 路径：
-   ```nushell
-   d2r-bnet-steam
-   ```
-7. 将输出中的 `target` 填入 Steam 属性里的 **Target**，将 `start_in` 填入 **Start In**。两个字段都要保留双引号，因为路径里有空格和 `(x86)`：
-   ```text
-   Target:
-   "/home/ysun/.local/share/Steam/steamapps/compatdata/<ID>/pfx/drive_c/Program Files (x86)/Battle.net/Battle.net.exe"
+1. 全新 Steam 安装需要先登录 Steam。
+2. 执行 `maint-switch` 重建。如果 Steam 正在运行，配置服务会等待它退出，不会强制关闭游戏。若第一次服务启动时 Steam 尚未初始化，登录后退出 Steam，再执行 `systemctl --user start steam-config-patcher`。
+3. 打开 Steam，启动 **BattleNet**。空白前缀会使用固定版本的国服官方安装器，请保留默认安装目录；安装完成后，同一入口自动启动已安装的战网客户端。
+4. 登录战网，通过官方客户端安装或启动 D2R。账号登录、条款及游戏更新仍由官方客户端处理。
 
-   Start In:
-   "/home/ysun/.local/share/Steam/steamapps/compatdata/<ID>/pfx/drive_c/Program Files (x86)/Battle.net"
-   ```
-8. 在同一个 Steam 条目的 **Launch Options** 中填入已验证的启动项：
-   ```text
-   LD_PRELOAD= DISABLE_VK_LAYER_VALVE_steam_overlay_1=1 VK_LOADER_LAYERS_DISABLE='*steam_overlay*' gamemoderun %command%
-   ```
-   Steam UI 里的 **在游戏中启用 Steam 界面** 开关对这个非 Steam Battle.net 条目不可靠；即使界面显示关闭，实际运行时仍可能注入 `gameoverlayrenderer.so` 并允许 `Shift+Tab` 呼出 overlay。上面的环境变量用于硬禁用 Steam overlay，`gamemoderun` 经实测可明显降低 D2R 的 CPU 占用。
-9. 通过 Battle.net 安装并启动 D2R
+原有 D2R 无需移动或重装。不要删除快捷方式、重置 Proton 前缀或新建第二个入口。若战网安装未完成，可通过官方安装器修复；启动逻辑不会删除或重置数据。
 
-`Battle.net-Setup*.exe` 只用于第一次安装。日常启动必须指向 prefix 里的 `Battle.net.exe`；否则每次点击 Play 都会再次运行安装器，看起来像“重新安装”或“安装后再更新”。Steam 会按非 Steam 游戏条目创建 Proton prefix，新建条目可能分配新的 `compatdata/<ID>`，所以安装完成后优先编辑原条目。
-
-> Steam 为每个非 Steam 游戏创建独立的 Proton prefix，存储在 `~/.local/share/Steam/steamapps/compatdata/<数字ID>/`。
+玲珑暂时保留原有 Steam 入口，待核实其 App ID 后单独接管，不能假定与 homePC 的前缀相同。
 
 D2R 启动后，尽量最小化 Battle.net 主窗口。Battle.net 的 Chromium/CEF 界面保持可见时，可能在 D2R 之外继续增加 CPU、GPU 和合成器负载。
 

@@ -63,7 +63,8 @@ This repository currently manages the `homePC` workstation and `linglong` keyboa
 | `~/.local/share/rime-sync` | Native Rime sync snapshots |
 | `~/.local/share/ibus-typing-booster` | Portuguese learning data |
 | `~/.local/share/TelegramDesktop` | Telegram login session and chat cache |
-| `~/.local/share/Steam` | Steam games, Proton prefixes, save data (`homePC` only) |
+| `~/.local/share/Steam` | Steam games, Proton prefixes, save data |
+| `~/.local/share/steam-config-nix` | Managed Steam shortcut state (homePC) |
 | `~/.cargo/registry` | Cargo crate cache (speeds up Rust builds) (`homePC` only) |
 | `~/.xwechat` | WeChat login and device session state |
 | `~/xwechat_files` | WeChat chat history and files |
@@ -432,43 +433,16 @@ The gaming workflow is configured on both `homePC` and `linglong`. Both hosts us
 
 ### Battle.net Installation (Steam + Proton)
 
-Battle.net runs as a **non-Steam game** added to Steam, using the Proton compatibility layer.
-Its tray icon is only expected when Battle.net exports an SNI item through
-Wine; this setup does not add an XEmbed bridge.
+On homePC, Home Manager manages the existing **BattleNet** non-Steam shortcut through steam-config-nix. It retains App ID `3155648754`, the original Proton prefix, GE-Proton, GameMode and overlay suppression.
 
-1. Download `Battle.net-Setup.exe` - the official site detects Linux UA and hides the download button, use `curl` to bypass:
-   ```nushell
-   # China mainland (国服)
-   curl -L -o Battle.net-Setup-CN.exe "https://downloader.battlenet.com.cn/download/getInstallerForGame?os=win&gameProgram=BATTLENET_APP&version=Live"
-   # International (备用)
-   curl -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -L -o Battle.net-Setup.exe "https://www.battle.net/download/getInstallerForGame?os=win&locale=enUS&version=LIVE&gameProgram=BATTLENET_APP"
-   ```
-2. Steam → **Library** → bottom-left **Add a Game** → **Add a Non-Steam Game**, select the installer
-3. Right-click the entry → **Properties** → **Compatibility** → check "Force the use of a specific Steam Play compatibility tool" → select **Proton-GE**
-4. Launch and complete the Battle.net installation
-5. Once installed, **edit the same non-Steam game entry**. Do not keep launching `Battle.net-Setup*.exe`, and do not create a second non-Steam game entry
-6. In Nushell, get the installed Battle.net path:
-   ```nushell
-   d2r-bnet-steam
-   ```
-7. Copy the output `target` into Steam's **Target** field, and `start_in` into **Start In**. Keep the double quotes in both fields because the path contains spaces and `(x86)`:
-   ```text
-   Target:
-   "/home/ysun/.local/share/Steam/steamapps/compatdata/<ID>/pfx/drive_c/Program Files (x86)/Battle.net/Battle.net.exe"
+1. Sign in to Steam first if this is a clean Steam installation.
+2. Rebuild with `maint-switch`. If Steam is open, the patcher waits for it to close; do not force-close a running game. If the first service run preceded Steam initialization, close Steam after signing in and run `systemctl --user start steam-config-patcher`.
+3. Open Steam and launch **BattleNet**. On an empty prefix, this starts the pinned official mainland China installer. Use its default installation directory. After installation, the same entry starts the installed client automatically.
+4. Sign in to Battle.net and install or launch D2R from its interface. Account authentication, terms and game updates remain under the official client's control.
 
-   Start In:
-   "/home/ysun/.local/share/Steam/steamapps/compatdata/<ID>/pfx/drive_c/Program Files (x86)/Battle.net"
-   ```
-8. In the same Steam entry, set the verified **Launch Options**:
-   ```text
-   LD_PRELOAD= DISABLE_VK_LAYER_VALVE_steam_overlay_1=1 VK_LOADER_LAYERS_DISABLE='*steam_overlay*' gamemoderun %command%
-   ```
-   Steam's **Enable the Steam Overlay while in-game** UI toggle is unreliable for this non-Steam Battle.net entry; even when the UI shows it disabled, the runtime can still inject `gameoverlayrenderer.so` and allow `Shift+Tab` to open the overlay. The environment variables hard-disable the Steam overlay, and `gamemoderun` was verified to noticeably reduce D2R CPU usage.
-9. Install and launch D2R through Battle.net
+The existing D2R install does not need to be moved or reinstalled. Do not delete the shortcut, reset its Proton prefix or create another entry. If the launcher is incomplete, use the official installer to repair it; the launch hook does not delete or reset data.
 
-`Battle.net-Setup*.exe` is only for the first install. Daily launch must point to `Battle.net.exe` inside the prefix; otherwise Play runs the installer again, which looks like a reinstall or install-then-update cycle. Steam creates a Proton prefix per non-Steam game entry, so creating a new entry can assign a different `compatdata/<ID>`. After installation, prefer editing the original entry.
-
-> Steam creates a separate Proton prefix per non-Steam game at `~/.local/share/Steam/steamapps/compatdata/<numeric-ID>/`.
+Linglong retains its existing Steam entry until its App ID has been verified and adopted separately. Its Proton prefix is independent of homePC.
 
 After D2R starts, minimize the Battle.net main window if possible. Leaving the Chromium/CEF Battle.net UI visible can add CPU/GPU/compositor load on top of D2R.
 
