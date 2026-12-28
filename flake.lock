@@ -1037,17 +1037,17 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1798277839,
-        "narHash": "sha256-/IbygJRzsUVFgOcg5yHaKYGxl8m9OTtPor4dhE6wakk=",
+        "lastModified": 1798447349,
+        "narHash": "sha256-2eRoCd3ei2RJg13FwAWelrMV0HRmb3DoSFCqfaV/2wg=",
         "owner": "bioinformatist",
         "repo": "steam-config-nix",
-        "rev": "e5d30886780a16dffc3e1b142ab63fe344663b5f",
+        "rev": "86403bb73abd3b6de70086ed36fb42fa3bd2dd72",
         "type": "github"
       },
       "original": {
         "owner": "bioinformatist",
         "repo": "steam-config-nix",
-        "rev": "e5d30886780a16dffc3e1b142ab63fe344663b5f",
+        "rev": "86403bb73abd3b6de70086ed36fb42fa3bd2dd72",
         "type": "github"
       }
     },
