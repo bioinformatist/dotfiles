@@ -286,6 +286,7 @@
         ".local/share/TelegramDesktop" # Telegram login session + chat cache
         ".cargo/registry" # Cargo registry cache (speeds up rebuilds)
         ".local/share/Steam" # Steam games, Proton prefixes, saves
+        ".local/share/steam-config-nix" # Managed shortcut state
         ".local/state/wireplumber" # Default audio device, routes, volumes, and mute state
         ".local/state/noctalia" # Settings UI overrides and Noctalia runtime state
         ".cache/noctalia/calendar" # Synchronized calendar event snapshot
