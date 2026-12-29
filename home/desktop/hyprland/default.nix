@@ -9,6 +9,25 @@ let
   cfg = config.dotfiles.hyprland;
   useIbus = osConfig != null && (osConfig.i18n.inputMethod.type or null) == "ibus";
   toggle = if useIbus then "${osConfig.i18n.inputMethod.package}/bin/ibus" else "fcitx5-remote";
+  # Temporary tested pin until https://github.com/icyleaf/hypr-input-switcher/pull/11 lands.
+  # Switch to the upstream revision containing contrib/ibus once merged.
+  ibusMemory = pkgs.fetchFromGitHub {
+    owner = "bioinformatist";
+    repo = "hypr-input-switcher";
+    rev = "7a41d06b25e5cafbb532c8236c998c6452d2c254";
+    hash = "sha256-3yQpt6g5gHHgXWQY7HSXXksNnxISboJsQZI84W/cXqw=";
+  };
+  reconcile = pkgs.writeShellScript "ibus-memory-reconcile" ''
+    export PATH=${
+      lib.makeBinPath [
+        osConfig.i18n.inputMethod.package
+        config.wayland.windowManager.hyprland.package
+        pkgs.util-linux
+        pkgs.coreutils
+      ]
+    }:$PATH
+    exec ${ibusMemory}/contrib/ibus/reconcile.sh
+  '';
 in
 {
   options.dotfiles.hyprland = {
@@ -43,7 +62,10 @@ in
               hl.on("hyprland.start", function()
                   hl.exec_cmd("${toggle} start --type wayland")
               end)
-              hl.bind("CTRL + space", hl.dsp.exec_cmd([[sh -c 'case "$(${toggle} engine)" in xkb:us::eng) ${toggle} engine rime ;; rime) ${toggle} engine typing-booster ;; *) ${toggle} engine xkb:us::eng ;; esac']]), { dont_inhibit = true })
+              dofile("${ibusMemory}/contrib/ibus/memory.lua")({
+                  reconcile = "${reconcile}",
+                  engines = { "xkb:us::eng", "rime", "typing-booster" },
+              })
             ''
           else
             ''
