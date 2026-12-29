@@ -221,6 +221,23 @@ Rime learning data lives in `~/.config/ibus/rime` and native sync snapshots in
 `~/.local/share/rime-sync`, outside Git. Portuguese learning data lives in
 `~/.local/share/ibus-typing-booster`. Both are persistent.
 
+Rime's **Sync data** action creates and merges snapshots. The user timer
+`rime-drive-sync.timer` transfers them hourly: each workstation uploads only
+its own Rime Ice and Jyutping `*.userdb.txt` files and downloads the other workstation's snapshots
+from the private Google Drive `RimeSync` folder. It never deletes snapshots or
+copies live databases. Let the transfer finish before running **Sync data**
+to merge incoming words. Allow one minute for newly generated snapshots before
+transferring them. To transfer on demand, run
+`systemctl --user start rime-drive-sync.service`.
+
+On a new workstation, configure the `rime-drive` remote with `rclone config`
+using the same Google account, OAuth client and `drive.file` scope. Keep the
+credentials in persistent local configuration, never Git. Without authorization
+the timer skips transfers if the config file is absent. The shared Rclone OAuth
+client may be rate-limited in the future; local input remains available.
+To recover a lost local dictionary, download its own saved snapshots separately
+before invoking Rime's native restore. Typing Booster remains local.
+
 ### Fonts
 
 | Font | Usage |
