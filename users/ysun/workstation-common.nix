@@ -157,6 +157,44 @@
     fi
   '';
 
+  # Rime owns dictionary merging. The transport only copies native snapshots.
+  systemd.user.services.rime-drive-sync = {
+    Unit = {
+      Description = "Transfer Rime dictionary snapshots via Google Drive";
+      ConditionPathExists = "%h/.config/rclone/rclone.conf";
+    };
+    Service = {
+      Type = "oneshot";
+      UMask = "0077";
+      ExecStart = lib.getExe (
+        pkgs.writeShellApplication {
+          name = "rime-drive-sync";
+          runtimeInputs = [ pkgs.rclone ];
+          text = ''
+            snapshots="$HOME/.local/share/rime-sync"
+            remote="rime-drive:RimeSync"
+            own="${osConfig.networking.hostName}"
+            other="${if osConfig.networking.hostName == "homePC" then "linglong" else "homePC"}"
+
+            rclone mkdir "$remote"
+            if [[ -d "$snapshots/$own" ]]; then
+              rclone copy "$snapshots/$own" "$remote/$own" --include '/rime_ice.userdb.txt' --include '/jyut6ping3.userdb.txt' --min-age 1m --checksum
+            fi
+            rclone copy "$remote" "$snapshots" --include "/$other/rime_ice.userdb.txt" --include "/$other/jyut6ping3.userdb.txt" --checksum
+          '';
+        }
+      );
+    };
+  };
+  systemd.user.timers.rime-drive-sync = {
+    Unit.Description = "Periodically transfer Rime dictionary snapshots";
+    Timer = {
+      OnCalendar = "hourly";
+      Persistent = true;
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
   programs.git = {
     enable = true;
     signing.format = "openpgp";

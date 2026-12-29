@@ -195,6 +195,13 @@ Yazi 的归档辅助包为 `_7zz`（`7zz`）。
 
 Rime 学习数据保存在 `~/.config/ibus/rime`，原生同步快照保存在 `~/.local/share/rime-sync`，不再提交 Git。葡语学习数据存放在 `~/.local/share/ibus-typing-booster`。两者均持久化。
 
+通过 Rime 的「同步用户资料」生成和合并快照。用户级定时器
+`rime-drive-sync.timer` 每小时传输一次：各工作站只上传自己的
+雾凇拼音和粤拼的 `*.userdb.txt` 文件，并从 Google Drive 私有目录 `RimeSync` 下载另一台工作站的快照，不删除快照，也不复制正在使用的数据库。传输完成后再使用 Rime 的「同步用户资料」合并新词。新生成的快照等待一分钟后再传输，手动触发时运行
+`systemctl --user start rime-drive-sync.service`。
+
+新工作站通过 `rclone config` 配置名为 `rime-drive` 的 remote，使用同一 Google 账号、OAuth 客户端及 `drive.file` 权限。凭据只保存在本机持久化配置中，不提交 Git。配置文件不存在时跳过传输；未来共享 OAuth 客户端可能受到限流，不影响本地输入。若本机词库丢失，请先单独下载本机历史快照，再用 Rime 原生恢复功能。Typing Booster 学习数据暂不跨设备同步。
+
 ### 字体
 
 | 字体 | 用途 |
